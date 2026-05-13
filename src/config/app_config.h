@@ -57,6 +57,7 @@ namespace config
         static constexpr const char* TOPIC_TEMP = "fastnu/companion/sensors/temp";
         static constexpr const char* TOPIC_HUMIDITY = "fastnu/companion/sensors/humidity";
         static constexpr const char* TOPIC_EMOTION = "fastnu/companion/display/emotion";
+        static constexpr const char* TOPIC_SERVO = "fastnu/companion/control/servo";
         static constexpr int RECONNECT_INTERVAL_MS = 5000;
         static constexpr int PUBLISH_INTERVAL_MS = 10000;
     } // namespace mqtt

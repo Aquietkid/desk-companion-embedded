@@ -80,6 +80,11 @@ void MQTTClient::setEmotionCallback(EmotionCallback callback)
     _emotionCallback = callback;
 }
 
+void MQTTClient::setServoCallback(ServoCallback callback)
+{
+    _servoCallback = callback;
+}
+
 void MQTTClient::loop()
 {
     _ensureConnected();
@@ -102,8 +107,13 @@ bool MQTTClient::_ensureConnected()
     if (_mqttClient.connect(_clientId.c_str(), _username.c_str(), _password.c_str()))
     {
         Serial.println("[MQTT] Connected!");
+
         _mqttClient.subscribe(config::mqtt::TOPIC_EMOTION);
         Serial.printf("[MQTT] Subscribed to %s\n", config::mqtt::TOPIC_EMOTION);
+
+        _mqttClient.subscribe(config::mqtt::TOPIC_SERVO);
+        Serial.printf("[MQTT] Subscribed to %s\n", config::mqtt::TOPIC_SERVO);
+
         return true;
     }
     else
@@ -131,6 +141,12 @@ void MQTTClient::_onMessageReceived(char *topic, byte *payload, unsigned int len
         {
             _emotionCallback(message);
         }
+    }
+
+    if (topicStr == config::mqtt::TOPIC_SERVO)
+    {
+        if (message == "WAVE" && _servoCallback)
+            _servoCallback();
     }
 }
 
